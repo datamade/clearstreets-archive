@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<title>ClearStreets - Chicago Plow Tracker</title>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1.0' name='viewport'>
+<meta content="ClearStreets was a website that tracked Chicago's snow plows in real time. By knowing where the plows are, we figured out which streets have been plowed." name='description' />
+<meta content='ClearStreets' name='author' />
+<!-- Facebook metadata -->
+<meta content="" property="og:site_name">
+<meta content="ClearStreets - Chicago Plow Tracker" property="og:title">
+<meta content="article" property="og:type">
+<meta content="ClearStreets was a website that tracked Chicago's snow plows in real time. By knowing where the plows are, we figured out which streets have been plowed." property="og:description">
+<meta content="http://clearstreets.org" property="og:url">
+<meta content="http://clearstreets.org/images/clearstreets-square.jpg" property="og:image">
+<!-- Twitter metadata -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@ClearStreets">
+<meta name="twitter:creator" content="@ClearStreets">
+<meta name="twitter:title" content="ClearStreets - Chicago Plow Tracker">
+<meta name="twitter:url" content="http://clearstreets.org">
+<meta name="twitter:description" content="ClearStreets was a website that tracked Chicago's snow plows in real time. By knowing where the plows are, we figured out which streets have been plowed.">
+<meta name="twitter:image:src" content="http://clearstreets.org/images/clearstreets-square.jpg">
+<!-- Styles -->
+<link rel="stylesheet" href="stylesheets/bootstrap.journal.min.css"/>
+<link rel="stylesheet" href="stylesheets/bootstrap-responsive.min.css"/>
+<link rel="stylesheet" href="stylesheets/custom.css"/>
+<link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css"/>
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+<!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+<!--[if lt IE 9]>
+<script type="text/javascript" src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+</head>
+<body>
+<div class='navbar'>
+<div class='navbar-inner'>
+<div class='container'>
+<a class='btn btn-navbar' data-target='.nav-collapse' data-toggle='collapse'>
+<span class='icon-bar'></span>
+<span class='icon-bar'></span>
+<span class='icon-bar'></span>
+</a>
+<a class='brand' href='index.html'>
+<img src='images/Chicago&#32;ClearStreets.png'>
+</a>
+<p class='navbar-text pull-left hidden-phone'>
+By
+<a href='http://datamade.us'>DataMade</a>
+</p>
+<div class='container nav-collapse'>
+<ul class='nav pull-right'>
+<li class='active'>
+<a href='index.html'>Home</a>
+</li>
+<li>
+<a href='history.html'>Data</a>
+</li>
+<li>
+<a href='https://twitter.com/clearstreets'><i class='fa fa-twitter'></i></a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class='container-fluid'>
+<div class='row'>
+<div class='span4'>
+<div class='well'>
+<ol>
+<li>
+<a href='index.html#no-longer-active'>ClearStreets is no longer active</a>
+</li>
+<li>
+<a href='index.html#what-is-this'>What was ClearStreets?</a>
+</li>
+<li>
+<a href='index.html#what-data-is'>What exactly does the map show?</a>
+</li>
+<li>
+<a href='index.html#dont-sue-us'>Disclaimer: data may not be accurate</a>
+</li>
+<li>
+<a href='index.html#lessons'>What we've learned about plowing in Chicago</a>
+</li>
+<li>
+<a href='index.html#investigations'>Investigations</a>
+</li>
+<li>
+<a href='index.html#press'>Press</a>
+</li>
+<li>
+<a href='index.html#who-made-this'>Who made this?</a>
+</li>
+<li>
+<a href='index.html#how-does-it-work'>How did we do this?</a>
+</li>
+<li>
+<a href='index.html#how-does-it-really-work'>
+How did we
+<i>really</i>
+do this? (For the geeks)
+</a>
+</li>
+<li>
+<a href='index.html#can-i-have-your-data'>Can I have your data?</a>
+</li>
+<li>
+<a href='index.html#whats-new'>Switching to CartoDB</a>
+</li>
+</ol>
+</div>
+</div>
+<div class='span8'>
+<h3 id='no-longer-active'>ClearStreets is no longer active</h3>
+<p>
+<strong>ClearStreets</strong> was a volunteer-run project from 2012 - 2019. We tracked the snow plows in Chicago for 8 winters, bringing more attention to an essential city service. Along the way, provided detailed plowing conditions to Chicago residents, assisted investigations into plowing practices in Chicago, and provided our fellow Chicagoans with a better understanding of their city and government.
+</p>
+<p>
+When ClearStreets was active, this is what it looked like:
+<br>
+<br>
+</p>
+<p>
+<img class='img-polaroid' src='images/clearstreets-2016.jpg' alt='ClearStreets from 2016' title='ClearStreets from 2016' />
+<br>
+<br>
+</p>
+<p>
+Due to changes with the City’s own plow tracker (which are great!), the discontinuation of free accounts with the Carto service we use to make our maps, and the high amount of maintenance needed to collect and update snow plow data every time it snows, we decided to discontinue the ClearStreets plow tracker in 2020.
+</p>
+<p>
+We encourage you to use the <a href='https://www.chicago.gov/city/en/depts/streets/supp_info/plowtracker.html' target='_blank'>City of Chicago’s own Plow Tracker</a> to see if and when your street has been plowed. You can now search by address and get a log of plow visits to that street, providing the same information that ClearStreets used to give, but with greater accuracy:
+</p>
+<p>
+<a href='https://www.chicago.gov/city/en/depts/streets/supp_info/plowtracker.html' target='_blank'><img class='img-polaroid' src='images/plow-tracker-2021.png' alt='Address search in the City’s updated Plow Tracker' title='Address search in the City’s updated Plow Tracker' /></a>
+<br>
+<br>
+</p>
+<p>
+We will continue to maintain the ClearStreets.org website as an archive of this project. You can read more about how it worked and access our data archive.
+</p>
+<p>
+Thanks to everyone for using this site. It’s been fun!
+</p>
+<h3 id='what-is-this'>What is ClearStreets?</h3>
+<p>
+On Jan 3rd 2012, the City of Chicago released Plow Tracker, an app that tracks the city's snow plows in real time. We want to thank the city for taking this innovative step towards
+<a href='http://radar.oreilly.com/2011/08/chicago-data-apps-open-government.html'>open government</a>.
+In the
+<a href='http://gridchicago.com/2012/plow-tracker-not-ready-for-prime-time/#comment-410190320'>words of Dan O'Neil</a>,
+"it exposed city data in a fun and timely way that got people talking about an essential city service."
+</p>
+<p><b>We wanted to help make it better</b>, so we took the plows' locations and figured out which streets they're clearing.
+</p>
+<p>
+However, the urge to make this ClearStreets app only hit us on Thursday evening, 12 hours before the storm descended on our fair city. So this is a rough draft (see disclaimer), but it shows what can be done when the city embraces
+<a href='http://www.ascentstage.com/archives/2012/01/open-data-in-chicago/'>open data</a>.
+The more data they release, the more useful stuff we can build.
+</p>
+<h3 id='what-data-is'>What exactly did the map show?</h3>
+<p>The dark lines on the map are road segments that plows have likely driven over since we started tracking them. That's it. We don't know whether they were salting, plowing, or just passing through. And we don't know for sure whether those streets are currently clear, because we don't have info about road conditions. Roads that were plowed early on might accumulate fresh snow as the storm ginds on.</p>
+<h3 id='dont-sue-us'>Disclaimer: data may not be accurate</h3>
+<p>What's more, we don't guarantee that the dark lines — which, again, show where plows have passed - are accurate or complete. We only have data that the <a href='http://www.cityofchicago.org/content/city/en/depts/mayor/iframe/plow_tracker.html'>City of Chicago's Plow Tracker</a> makes available. This means that private plows, modified garbage trucks and smaller vehicles are not tracked.</p>
+<p>The plows we do track only transmit their rough locations, and they don't quite do so in real time. We make a best guess about where plows have passed, but it's still just that: a guess, though hopefully a good one. Don't sue us.</p>
+<h3 id='lessons'>What we've learned about plowing in Chicago</h3>
+<p>After tracking the plow operations for several winters in Chicago, we've learned a few things:</p>
+<ul>
+<li>
+<p>
+On average, the City does a consistent and amazing job plowing every street in the City equitably and fairly. At the ward level, however, there is a lot of <a href='https://chicago.suntimes.com/2016/7/19/18481226/the-snowplows-hit-ald-burke-s-street-five-times'>local discretion</a>.
+</p>
+</li>
+<li>
+<p>
+Snow plows will stay on the main arterial streets until it stops snowing. After that, they get to the side streets.
+</p>
+</li>
+<li>
+<p>
+The City of Chicago does have official routes for snow plows. This is referred to as "The Plow Book". This was successfully FOIA'd for by Dan Mihalopoulos when he was at the Chicago Sun-Times.
+</p>
+</li>
+<li>
+<p>
+Plow operations are run by the <a href='http://www.cityofchicago.org/city/en/depts/streets.html'>Department of Streets and Sanitation</a>. You can find them on Twitter <a href='https://twitter.com/StreetsandSan'>@StreetsandSan</a>
+</p>
+</li>
+</ul>
+<h3 id='investigations'>Investigations</h3>
+<p>
+We've used the Chicago snow plow data we've collected since 2012 to help Chicago reporters investigate particular cases where blocks have been plowed (or not plowed) irregularly.
+</p>
+<ul>
+<li>
+<a href='https://chicago.suntimes.com/2016/7/19/18481226/the-snowplows-hit-ald-burke-s-street-five-times'>The snowplows hit Ald. Burke's street — five times</a>
+- Chicago Sun-Times, Feb 2, 2015
+<p>
+We helped Dan Mihalopoulos at the Chicago Sun-Times check snow plow visits to houses of Alderman Burke, Alderman Laurino and Mayor Emanuel during the Super Bowl Storm of 2015.
+</p>
+<p>
+<a href='http://chicago.suntimes.com/chicago-politics/7/71/341993/snowplows-hit-ald-burkes-street-five-times'><img class='img-polaroid span3' src='images/sun-times-burke-front-page.png' alt='Sun-Times cover story: HE HAS SNOW SHAME' title='Sun-Times cover story: HE HAS SNOW SHAME' /></a>
+<a href='http://chicago.suntimes.com/chicago-politics/7/71/341993/snowplows-hit-ald-burkes-street-five-times'><img class='img-polaroid span3' src='images/sun-times-burke-block.jpg' alt="Ald. Ed Burke's house on 51st Street and the condo he developed next to it, Feb. 2 at about 2 p.m." title="Ald. Ed Burke's house on 51st Street and the condo he developed next to it, Feb. 2 at about 2 p.m." /></a>
+</p>
+<div class='clearfix'></div>
+<br>
+</li>
+<li>
+<a href='http://www.nbcchicago.com/investigations/Chicago-Block-Has-Not-Been-Plowed-This-Winter-243875781.html'>Chicago Block Has Not Been Plowed This Winter</a>
+- NBC 5 Investigates | Feb 5th, 2014
+<p>
+We helped NBC 5 Investigates map plow activity around the 4600 block of N Kelso, which suggests that no city plows had visited that block during the 2013-2014 winter.
+</p>
+<p>
+<a href='http://www.nbcchicago.com/investigations/Chicago-Block-Has-Not-Been-Plowed-This-Winter-243875781.html'><img class='img-polaroid span3' src='images/NBC_5_Investigates.png' alt='NBC 5 Investigates the un-plowed 4600 block of N Kelso' /></a>
+<a href='http://www.nbcchicago.com/news/local/Snow-Plow-Activity-Around--243880801.html'><img class='img-polaroid span3' src='images/4600_kelso_2013_12_08.png' alt='4600 block of N Kelso during the Dec 8th, 2013 snowstorm' /></a>
+</p>
+<div class='clearfix'></div>
+</li>
+</ul>
+<h3 id='press'>Press</h3>
+<ul>
+<li>
+<a href='http://chicago.suntimes.com/chicago-politics/7/71/359154/city-investigates-ald-burkes-street-got-plowed-early-often-blizzard'>City investigates how Ald. Burke's street got plowed early and often during blizzard</a>
+- Chicago Sun-Times, Feb 10, 2015
+</li>
+<li>
+<a href='http://chicago.suntimes.com/chicago-politics/7/71/350155/animation-mapping-chicago-snow-plows-blizzard'>Animation: Mapping Chicago snow plows during the blizzard</a>
+- Chicago Sun-Times, Feb 8, 2015
+</li>
+<li>
+<a href='https://soundcloud.com/afternoonshiftwbez/are-streets-actually-plowed'>Are streets actually plowed?</a>
+- WBEZ's Afternoon Shift , Feb 3, 2015
+</li>
+<li>
+<a href='http://chicago.suntimes.com/politics/7/71/302721/snowplow-tracking-apps-hold-cities-accountable-cleanup'>Snowplow tracking apps hold cities accountable for cleanup</a>
+- Associated Press, Jan 19, 2015
+</li>
+<li>
+<a href='http://chicagoinno.streetwise.co/2015/01/05/snow-plow-tracker-chicago-see-what-streets-have-been-plowed/'>See Which Streets Have Been Plowed and When, Thanks to the ClearStreets App</a>
+- ChicagoInno, Jan 5, 2015
+</li>
+<li>
+<a href='http://www.cbc.ca/edmontonam/episodes/2013/12/18/keeping-track-of-snow-plowing/'>Keeping track of snow plowing</a>
+- CBC Edmonton | Dec 18th, 2013
+</li>
+<li>
+<a href='http://googlemapsmania.blogspot.com/2013/12/the-chicago-snow-plow-map.html'>The Chicago Snow Plow Map</a>
+- Google Maps Mania | Dec 15th, 2013
+</li>
+<li>
+<a href='http://www.fastcoexist.com/3023269/watch-this-fascinating-animation-of-chicagos-egalitarian-snow-plows'>Watch This Fascinating Animation Of Chicago’s Egalitarian Snow Plows</a>
+- FastCompany | Dec 12th, 2013
+</li>
+<li>
+<a href='http://gridchicago.com/2012/updated-clearstreets-alternative-to-plow-tracker-brings-new-features-and-mobile-friendly-design/'>Updated ClearStreets, Alternative to Plow Tracker, Brings New Features and Mobile Friendly Design</a>
+- GridChicago | Dec 20th, 2012
+</li>
+<li>
+<a href='http://www.smartchicagocollaborative.org/clearstreets-another-great-project-benefitting-from-space-on-the-smart-chicago-ec2-account/'>ClearStreets: Another Great Project Benefitting from Space on the Smart Chicago EC2 Account</a>
+- Smart Chicago Collaborative Blog | Dec 20th, 2012
+</li>
+<li>
+<a href='http://www.chicagotribune.com/news/ct-talk-snow-tracker-0121-20120121,0,4501133.story'>What streets have been plowed, and when? Check the Web</a>
+- Chicago Tribune | Jan 21st, 2012
+</li>
+<li>
+<a href='http://www.chicagojournal.com/News/01-20-2012/Web_apps_track_snow_plows_progress_around_Chicago'>Web apps track snow plows progress around Chicago</a>
+- Chicago Journal | Jan 20th, 2012
+</li>
+<li>
+<a href='http://gridchicago.com/2012/new-plow-tracker-style-website-hits-the-web-in-time-for-todays-snow-storm/'>New plow tracker-style website hits the web in time for today's snow storm</a>
+- GridChicago | Jan 20th, 2012
+</li>
+<li>
+<a href='http://chicagoist.com/2012/01/20/clear_streets_a_better_use_of_snow.php#photo-1'>Chicago ClearStreets: A Better Use Of Snow Plow Tracker Technology</a>
+- Chicagoist | Jan 20th, 2012
+</li>
+</ul>
+<h3 id='who-made-this'>Who made this?</h3>
+<p>
+This app was originally built by
+<a href='http://opencityapps.org'>Open City</a>
+and is now maintained and operated by
+<a href='http://datamade.us'>DataMade</a>
+.
+</p>
+<p>
+The team includes:
+</p>
+<ul>
+<li>
+<a href='http://derekeder.com'>Derek Eder</a>
+- Founder and Partner at
+<a href='http://derekeder.com/datamade'>DataMade</a>.
+</li>
+<li>
+Forest Gregg
+- University of Chicago Sociology Ph.D. student and Partner at DataMade
+</li>
+<li>
+<a href='https://twitter.com/jpvelez'>Juan-Pablo Velez</a>
+- data scientist at Polynumeral
+</li>
+<li>
+<a href='https://twitter.com/evanzanten'>Eric van Zanten</a>
+- Senior Developer at DataMade
+</li>
+</ul>
+<p>
+In Dec 2012, we got some awesome help from:
+</p>
+<ul>
+<li>
+<a href='https://twitter.com/bsmithgall'>Ben Smithgall</a>
+- former data analyst at Obama For America
+</li>
+<li>
+<a href='https://twitter.com/samarthbhaskar'>Samarth Bhaskar</a>
+- former data analyst at Obama For America
+</li>
+</ul>
+<p>
+Special thanks to <a href='http://cartodb.com'>CartoDB</a> for gifting us their <a href='http://cartodb.com/pricing/'>Cornelli data plan</a> that we use to power the current version of this site.
+</p>
+<p>
+Thanks to the <a href='http://www.smartchicagocollaborative.org/'>Smart Chicago Collaborative</a> for hosting us from Dec 2012 - Nov 2014 and to the <a href='http://cct.org'>Chicago Community Trust</a> for helping us increase our <a href='https://developers.google.com/fusiontables/docs/v1/using#Geo'>Google Fusion Tables limit</a> before we switched to CartoDB.
+</p>
+<h3 id='how-does-it-work'>How did we do this?</h3>
+<p>Each of the city's snow plows is outfitted with a GPS system. When a storm hits, the plows begin transmitting their location to the city in real-time. The city puts this data online and constantly updates it to power their real-time Plow Tracker map.</p>
+<p>We took that location data - where was plow x at time y? - and used it to figure out which streets plows have driven through.</p>
+<h3 id='how-does-it-really-work'>
+How did we
+<i>really</i>
+do this? (For the geeks)
+</h3>
+<p>This app was hacked together with python, php, google fusion tables, javascript, html/css, and a humble batch script. Here's how we did it:</p>
+<ol>
+<li>
+<p>
+We dug around in the Plow Tracker code and stumbled into the
+<a href='https://gisapps.cityofchicago.org/ArcGISRest/services/ExternalApps/operational/MapServer/38/query?f=json&amp;where=OBJECTID%20is%20not%20null%20AND%20POSTING_TIME%20%3E%20SYSDATE-1%2F96&amp;returnGeometry=true&amp;spatialRel=esriSpatialRelIntersects&amp;outFields=ADDRESS%2CPOSTING_TIME%2CASSET_NAME%2CASSET_TYPE%2COBJECTID'>data feed of GPS plow locations</a>.
+<a href='https://github.com/datamade/clearstreets-processing/tree/master/slurp2gpx'>We pulled these dots with a script</a>.
+</p>
+</li>
+<li>
+<p>
+In order to figure out which streets had been cleared, we needed to turn these dots into plow paths. Lukas Kabrt's
+<a href='http://wiki.openstreetmap.org/wiki/Routing/Travel_Time_Analysis/MatchGPX2OSM'>MatchGPX2OSM</a>
+did the trick. It takes a series of GPS locations and snaps them to the street grid in order to calculate the most likely path taken by the vehicle. The street grid itself was provided by the thousands of unsung heroes at
+<a href='http://www.openstreetmap.org/'>OpenStreetMap</a>.
+<br>
+<strong>Code</strong>:
+<a href='https://github.com/datamade/clearstreets-processing/tree/master/gpx2osm'>ClearStreets GPX to OSM script</a>
+</p>
+</li>
+<li>
+<p>
+We then wrote a script to import this data into
+<a href='http://wiki.openstreetmap.org/wiki/Routing/Travel_Time_Analysis/MatchGPX2OSM'>Google Fusion Tables</a>,
+so we could display it using Derek Eder's
+<a href='http://derekeder.com/searchable_map_template/'>searchable map template</a>.
+<br>
+<strong>Code</strong>:
+<a href='https://github.com/datamade/clearstreets-processing/tree/master/osm2ft'>ClearStreets OSM to Fusion Tables script</a>
+</p>
+<p>
+In December 2013, we updated our frontend to use <a href='http://cartodb.com'>CartoDB</a>. The process works very much the same as with Fusion Tables, but we get some advantages with the speed of updating our data and the ability to display more than 100,000 traces.
+<br>
+<strong>Code</strong>
+<a href='https://github.com/datamade/clearstreets-processing/tree/master/osm2cartodb'>ClearStreets OSM to CartoDB script</a>
+</p>
+</li>
+<li>
+<p>
+Finally, we styled the template based on Derek's Fusion Tables searchable map and flipped the switch.
+<br>
+<strong>Code</strong>:
+<a href='https://github.com/datamade/clearstreets-web'>ClearStreets map front-end</a>
+</p>
+</li>
+<p>
+The processing scripts are all hosted on Amazon's <a href='http://aws.amazon.com/ec2/'>Elastic Cloud Compute</a> (EC2) and this website is hosted on <a href='http://heroku.com'>Heroku</a>.
+</p>
+</ol>
+<h3 id='can-i-have-your-data'>Can I have your data?</h3>
+<p>
+Sure! We'd love other people to use our plow data. You can download all the raw files from on the <a href='history.html'>data page</a>.
+</p>
+<h3 id='whats-new'>Switching to CartoDB</h3>
+<p>
+For the first two winters of ClearStreets, we used Google Fusion Tables to display our maps. This worked out really well, especially since it able to display a lot of data quickly at no cost to us. However, for storms when the city deploys all ~300 of its plows over a period of several days, we found that Fusion Tables could not display all our data due to its <a href='https://developers.google.com/fusiontables/docs/v1/using#Geo'>limit of 100,000 features per map</a>.
+</p>
+<p>
+This was an issue we weren't sure how to solve with the resources we had (none), but as luck would have it, <a href='https://twitter.com/andrewxhill'>Andrew Hill</a> from <a href='https://cartodb.com/'>CartoDB</a> reached out to us in December 2013 with an <a href='http://www.fastcoexist.com/3023269/watch-this-fascinating-animation-of-chicagos-egalitarian-snow-plows'>animated map built with our plow data</a> and we got to talking. From that conversation, CartoDB graciously offered to gift us their <a href='https://cartodb.com/pricing/'>Cornelli plan</a> to display our plow data.
+</p>
+<br>
+<br>
+<br>
+</div>
+</div>
+
+</div>
+<script type="text/javascript" src="javascripts/jquery.js"></script>
+<script type="text/javascript" src="javascripts/bootstrap.js"></script>
+
+<script type="text/javascript" src="javascripts/analytics_lib.js"></script>
+</body>
+</html>
